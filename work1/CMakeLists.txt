@@ -23,7 +23,7 @@ find_program(GLSLC glslc HINTS "$ENV{VULKAN_SDK}/bin" REQUIRED)
 set(SHADER_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/shaders")
 file(MAKE_DIRECTORY "${SHADER_OUTPUT_DIR}")
 
-foreach(SHADER vertex.vert fragment.frag)
+foreach(SHADER vertex.vert fragment.frag edge.frag)
     get_filename_component(SHADER_NAME ${SHADER} NAME)
     set(SHADER_SPV "${SHADER_OUTPUT_DIR}/${SHADER_NAME}.spv")
     add_custom_command(

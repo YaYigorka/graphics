@@ -54,6 +54,24 @@ Mat4 perspective(float fov, float aspect, float nearPlane, float farPlane) {
     return m;
 }
 
+Mat4 orthographic(float left, float right,
+                  float bottom, float top,
+                  float nearPlane, float farPlane) {
+    Mat4 m{};
+
+    m.v[0] = 2.0f / (right - left);
+    m.v[5] = -2.0f / (top - bottom);
+    m.v[10] = 1.0f / (nearPlane - farPlane);
+
+    m.v[12] = -(right + left) / (right - left);
+    m.v[13] = (top + bottom) / (top - bottom);
+    m.v[14] = nearPlane / (nearPlane - farPlane);
+
+    m.v[15] = 1.0f;
+
+    return m;
+}
+
 Mat4 lookAt(Vec3 eye, Vec3 center, Vec3 up) {
     const Vec3 f = normalize(center - eye);
     const Vec3 s = normalize(cross(f, up));

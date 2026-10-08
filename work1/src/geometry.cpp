@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <set>
 #include <utility>
 
@@ -73,5 +74,27 @@ std::vector<uint32_t> createIndices(const std::vector<Vertex>& vertices) {
     return indices;
 }
 
+std::vector<uint32_t> createEdgeIndices(const std::vector<Vertex>& vertices) {
+    float minDistance = std::numeric_limits<float>::max();
+
+    for (size_t i = 0; i < vertices.size(); ++i)
+        for (size_t j = i + 1; j < vertices.size(); ++j) {
+            float distance = length(vertices[i].position - vertices[j].position);
+            minDistance = std::min(minDistance, distance);
+        }
+
+    std::vector<uint32_t> indices;
+
+    for (size_t i = 0; i < vertices.size(); ++i)
+        for (size_t j = i + 1; j < vertices.size(); ++j) {
+            float distance = length(vertices[i].position - vertices[j].position);
+            if (std::abs(distance - minDistance) < 0.0001f) {
+                indices.push_back(static_cast<uint32_t>(i));
+                indices.push_back(static_cast<uint32_t>(j));
+            }
+        }
+
+    return indices;
+}
 
 }

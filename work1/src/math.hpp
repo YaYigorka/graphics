@@ -18,6 +18,9 @@ Mat4 multiply(const Mat4& a, const Mat4& b);
 Mat4 rotationX(float angle);
 Mat4 rotationY(float angle);
 Mat4 perspective(float fov, float aspect, float nearPlane, float farPlane);
+Mat4 orthographic(float left, float right,
+                  float bottom, float top,
+                  float nearPlane, float farPlane);
 Mat4 lookAt(Vec3 eye, Vec3 center, Vec3 up);
 
 }
